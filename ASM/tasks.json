@@ -1,0 +1,33 @@
+// .vscode/tasks.json
+{
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Build Assembly",
+        "type": "shell",
+        "command": "nasm",
+        "args": [
+          "-f", "elf64",
+          "hello.asm",
+          "-o", "hello.o"
+        ]
+      },
+      {
+        "label": "Link Assembly",
+        "type": "shell",
+        "command": "ld",
+        "args": [
+          "hello.o",
+          "-o", "hello"
+        ],
+        "dependsOn": ["Build Assembly"]
+      },
+      {
+        "label": "Run",
+        "type": "shell",
+        "command": "./hello",
+        "dependsOn": ["Link Assembly"]
+      }
+    ]
+  }
+  
